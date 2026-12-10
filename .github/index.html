@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMILY'S EDIT — Deine Lieblingsbrands &amp; Deal-Radar</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration: Soft Rosé & Champagne Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        champagneBg: '#FCF9F7',
+                        champagneCard: '#F6EFEA',
+                        roseBlush: '#F5E6E8',
+                        roseAccent: '#D99B9F',
+                        roseDeep: '#B56B74',
+                        roseBorder: '#EED9DC',
+                        espresso: '#1F1A1B',
+                        mutedPlum: '#6E6163',
+                    },
+                    boxShadow: {
+                        'rose-soft': '0 4px 20px -4px rgba(31, 26, 27, 0.045), 0 1px 2px rgba(217, 155, 159, 0.08)',
+                        'rose-hover': '0 14px 30px -6px rgba(181, 107, 116, 0.14), 0 4px 10px -2px rgba(31, 26, 27, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FCF9F7;
+            color: #1F1A1B;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Apple Glassmorphism Header */
+        .glass-header {
+            background: rgba(252, 249, 247, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+
+        /* Glass Card Surface */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Soft Rosé & Champagne Hero Gradient */
+        .hero-rose-glow {
+            background: linear-gradient(180deg, rgba(245, 230, 232, 0.65) 0%, rgba(252, 249, 247, 0.96) 65%, rgba(246, 239, 234, 0.95) 100%);
+        }
+
+        /* Subtle Card Hover Lift */
+        .card-lift {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hide Scrollbar on Horizontal Pill Rows */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Avatar & Panorama Cats Animations */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        @keyframes softBlink {
+            0%, 92%, 96%, 100% { transform: scaleY(1); }
+            94%, 98% { transform: scaleY(0.12); }
+        }
+        @keyframes sparklePulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        @keyframes catTailSwayLeft {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(7deg); }
+        }
+        @keyframes catTailSwayRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-7deg); }
+        }
+        @keyframes catBlink {
+            0%, 90%, 95%, 100% { transform: scaleY(1); }
+            92.5%, 97.5% { transform: scaleY(0.1); }
+        }
+
+        .avatar-float {
+            animation: gentleFloat 4.2s ease-in-out infinite;
+        }
+        .avatar-blink {
+            transform-origin: center 52px;
+            animation: softBlink 5.4s infinite;
+        }
+        .sparkle-twinkle {
+            animation: sparklePulse 3s ease-in-out infinite;
+        }
+        .cat-tail-left {
+            transform-origin: 185px 140px;
+            animation: catTailSwayLeft 3.8s ease-in-out infinite;
+        }
+        .cat-tail-right {
+            transform-origin: 915px 140px;
+            animation: catTailSwayRight 4.2s ease-in-out infinite;
+        }
+        .cat-eyes-left {
+            transform-origin: center 80px;
+            animation: catBlink 4.9s infinite;
+        }
+        .cat-eyes-right {
+            transform-origin: center 80px;
+            animation: catBlink 6.1s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-roseBlush selection:text-espresso">
+
+    <!-- ==================== COMPACT GLASSMORPHISM STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 glass-header border-b border-roseBorder/80">
+        <div class="max-w-5xl mx-auto px-3.5 sm:px-6">
+            <div class="flex items-center justify-between h-13 sm:h-14 gap-3">
+                <!-- Left: Small Animated Brunette Girl Avatar + EMILY'S EDIT -->
+                <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-roseBlush border border-roseAccent/70 shadow-2xs group-hover:scale-105 transition-transform shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full block" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="navBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#F5E6E8"/>
+                                    <stop offset="100%" stop-color="#EAD2D5"/>
+                                </linearGradient>
+                                <linearGradient id="navHair" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#5C3A28"/>
+                                    <stop offset="100%" stop-color="#382015"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="50" cy="50" r="50" fill="url(#navBg)"/>
+                            <path d="M23 52 C20 26, 35 16, 50 16 C65 16, 80 26, 77 52 C79 68, 76 82, 70 88 L30 88 C24 82, 21 68, 23 52 Z" fill="url(#navHair)"/>
+                            <path d="M27 92 C29 77, 39 73, 50 73 C61 73, 71 77, 73 92 Z" fill="#FFFFFF"/>
+                            <path d="M42 74 Q50 81 58 74" fill="none" stroke="#D99B9F" stroke-width="2.5" stroke-linecap="round"/>
+                            <rect x="44" y="62" width="12" height="13" rx="6" fill="#F4C7B2"/>
+                            <path d="M34 45 C34 32, 66 32, 66 45 C66 59, 59 67, 50 67 C41 67, 34 59, 34 45 Z" fill="#F9D5C3"/>
+                            <ellipse cx="39.5" cy="54.5" rx="4.2" ry="2.4" fill="#E89A9F" opacity="0.55"/>
+                            <ellipse cx="60.5" cy="54.5" rx="4.2" ry="2.4" fill="#E89A9F" opacity="0.55"/>
+                            <path d="M38 45.5 Q42 43.5 45.5 45.5" fill="none" stroke="#472B1D" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M54.5 45.5 Q58 43.5 62 45.5" fill="none" stroke="#472B1D" stroke-width="1.8" stroke-linecap="round"/>
+                            <g class="avatar-blink">
+                                <circle cx="42" cy="50" r="2.7" fill="#2E1C14"/>
+                                <circle cx="58" cy="50" r="2.7" fill="#2E1C14"/>
+                                <circle cx="42.9" cy="49.1" r="0.95" fill="#FFFFFF"/>
+                                <circle cx="58.9" cy="49.1" r="0.95" fill="#FFFFFF"/>
+                            </g>
+                            <path d="M46.5 58.5 Q50 61.5 53.5 58.5" fill="none" stroke="#C46B72" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M31 44 C31 24, 52 20, 52 20 C48 31, 41 39, 32 47 Z" fill="url(#navHair)"/>
+                            <path d="M69 44 C69 24, 48 20, 48 20 C52 31, 59 39, 68 47 Z" fill="url(#navHair)"/>
+                            <circle cx="33" cy="56" r="2.5" fill="none" stroke="#D9A86C" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase text-espresso">
+                        EMILY'S EDIT
+                    </span>
+                </a>
+
+                <!-- Center: Quick-Jump Navigation -->
+                <nav aria-label="Hauptnavigation" class="hidden md:flex items-center gap-6 text-xs font-medium text-mutedPlum">
+                    <a href="#brands" class="hover:text-espresso transition-colors">Brands</a>
+                    <a href="#deal-radar" class="hover:text-espresso transition-colors">Deal-Radar</a>
+                    <a href="#merkliste" class="hover:text-espresso transition-colors flex items-center gap-1.5">
+                        <span>Merkliste</span>
+                        <span id="nav-wishlist-count" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-roseBlush border border-roseBorder text-espresso">0</span>
+                    </a>
+                </nav>
+
+                <!-- Right: Status Badge + '+ Deal' Button -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="bot-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-roseBorder text-[10px] sm:text-[11px] font-medium text-mutedPlum">
+                        <span id="bot-status-dot" class="w-1.5 h-1.5 rounded-full bg-roseAccent"></span>
+                        <span id="bot-status-text">deals.json bereit</span>
+                    </span>
+                    <button
+                        onclick="openDealModal()"
+                        class="px-3 py-1.5 rounded-full bg-roseBlush hover:bg-roseAccent hover:text-white border border-roseBorder text-espresso text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0"
+                    >
+                        <span class="font-bold">+</span>
+                        <span>Deal</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Quick-Jump Pill Bar -->
+            <nav aria-label="Schnellnavigation Mobil" class="flex md:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar">
+                <a href="#brands" class="shrink-0 px-3 py-1 rounded-full bg-white border border-roseBorder text-[11px] font-medium text-espresso">
+                    Brands
+                </a>
+                <a href="#deal-radar" class="shrink-0 px-3 py-1 rounded-full bg-white border border-roseBorder text-[11px] font-medium text-espresso">
+                    Deal-Radar
+                </a>
+                <a href="#merkliste" class="shrink-0 px-3 py-1 rounded-full bg-roseBlush/80 border border-roseBorder text-[11px] font-medium text-espresso flex items-center gap-1">
+                    <span>Merkliste</span>
+                    <span id="nav-wishlist-count-mobile" class="px-1.5 py-0.2 text-[10px] font-semibold rounded-full bg-white text-roseDeep">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER: AVATAR + GREETING + BORDERLESS FULL-WIDTH PANORAMA CATS ==================== -->
+    <section class="hero-rose-glow border-b border-roseBorder/80 overflow-hidden">
+        <!-- Top Row: Large Animated Brunette Avatar + Personal Greeting & Quick-Jump Pills -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-9 pb-2 sm:pb-4">
+            <div class="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-4 sm:gap-6">
+                <!-- Large Circular Animated Brunette Girl Portrait (Supports optional avatar.png with clean SVG fallback) -->
+                <div class="avatar-float shrink-0" style="width: 92px; height: 92px; flex-shrink: 0;">
+                    <div class="w-[92px] h-[92px] rounded-full p-[3px] bg-gradient-to-tr from-roseAccent via-roseBlush to-amber-200/80 shadow-rose-hover">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-roseBlush relative">
+                            <img
+                                src="./avatar.png"
+                                alt="Emily Profilbild"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; document.getElementById('hero-avatar-fallback').style.display='block';"
+                            >
+                            <svg id="hero-avatar-fallback" viewBox="0 0 120 120" class="w-full h-full hidden" aria-label="Animiertes Profilbild von Emily">
+                                <defs>
+                                    <linearGradient id="heroAvatarBg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FCEEF0"/>
+                                        <stop offset="100%" stop-color="#F2D7DB"/>
+                                    </linearGradient>
+                                    <linearGradient id="heroHairGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#613D2B"/>
+                                        <stop offset="55%" stop-color="#45291B"/>
+                                        <stop offset="100%" stop-color="#2E1A10"/>
+                                    </linearGradient>
+                                    <linearGradient id="heroSkinGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#FCDCCB"/>
+                                        <stop offset="100%" stop-color="#F4C5AF"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <circle cx="60" cy="60" r="60" fill="url(#heroAvatarBg)"/>
+
+                                <!-- Sparkling decorative stars -->
+                                <path class="sparkle-twinkle" d="M22 28 L24 23 L26 28 L31 30 L26 32 L24 37 L22 32 L17 30 Z" fill="#D99B9F"/>
+                                <path class="sparkle-twinkle" style="animation-delay: 1.4s;" d="M97 26 L98.5 22 L100 26 L104 27.5 L100 29 L98.5 33 L97 29 L93 27.5 Z" fill="#D9A86C"/>
+
+                                <!-- Flowing Long Brown Hair Back Layer -->
+                                <path d="M26 62 C22 30, 40 16, 60 16 C80 16, 98 30, 94 62 C97 82, 92 98, 84 106 L36 106 C28 98, 23 82, 26 62 Z" fill="url(#heroHairGrad)"/>
+
+                                <!-- Chic Champagne Off-Shoulder Top -->
+                                <path d="M31 112 C34 93, 46 88, 60 88 C74 88, 86 93, 89 112 Z" fill="#FFFFFF"/>
+                                <path d="M48 89 Q60 98 72 89" fill="none" stroke="#D99B9F" stroke-width="2.6" stroke-linecap="round"/>
+                                <circle cx="60" cy="99" r="2" fill="#D9A86C"/>
+
+                                <!-- Neck -->
+                                <rect x="53" y="74" width="14" height="16" rx="7" fill="#F1C0A9"/>
+
+                                <!-- Face -->
+                                <path d="M40 53 C40 37, 80 37, 80 53 C80 70, 71 80, 60 80 C49 80, 40 70, 40 53 Z" fill="url(#heroSkinGrad)"/>
+
+                                <!-- Gold Hoop Earrings -->
+                                <circle cx="39" cy="66" r="4" fill="none" stroke="#D9A86C" stroke-width="2"/>
+                                <circle cx="81" cy="66" r="4" fill="none" stroke="#D9A86C" stroke-width="2"/>
+
+                                <!-- Soft Rosé Blush -->
+                                <ellipse cx="47" cy="64" rx="5.2" ry="3" fill="#E69298" opacity="0.52"/>
+                                <ellipse cx="73" cy="64" rx="5.2" ry="3" fill="#E69298" opacity="0.52"/>
+
+                                <!-- Eyebrows -->
+                                <path d="M45 52 Q50 49.5 54.5 52" fill="none" stroke="#472B1D" stroke-width="2.1" stroke-linecap="round"/>
+                                <path d="M65.5 52 Q70 49.5 75 52" fill="none" stroke="#472B1D" stroke-width="2.1" stroke-linecap="round"/>
+
+                                <!-- Blinking Eyes -->
+                                <g class="avatar-blink">
+                                    <circle cx="50" cy="58" r="3.4" fill="#2E1C14"/>
+                                    <circle cx="70" cy="58" r="3.4" fill="#2E1C14"/>
+                                    <circle cx="51.2" cy="56.8" r="1.2" fill="#FFFFFF"/>
+                                    <circle cx="71.2" cy="56.8" r="1.2" fill="#FFFFFF"/>
+                                    <path d="M46 56.5 L44.5 55" stroke="#2E1C14" stroke-width="1.3" stroke-linecap="round"/>
+                                    <path d="M74 56.5 L75.5 55" stroke="#2E1C14" stroke-width="1.3" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Nose & Warm Smile -->
+                                <path d="M59 61 Q60.5 63.5 58.8 64.5" fill="none" stroke="#D99F88" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M55.5 69.5 Q60 73.2 64.5 69.5" fill="none" stroke="#C46B72" stroke-width="2.3" stroke-linecap="round"/>
+
+                                <!-- Curtain Bangs Framing Face -->
+                                <path d="M36 52 C36 27, 62 22, 62 22 C57 36, 48 46, 37 56 Z" fill="url(#heroHairGrad)"/>
+                                <path d="M84 52 C84 27, 58 22, 58 22 C63 36, 72 46, 83 56 Z" fill="url(#heroHairGrad)"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Greeting & Compact Quick-Jump Buttons -->
+                <div class="min-w-0 flex-1">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 border border-roseBorder text-[10px] font-semibold uppercase tracking-[0.14em] text-roseDeep mb-1.5">
+                        ✦ Personal Edit
+                    </span>
+                    <h1 class="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-espresso leading-tight">
+                        Hey Emily.
+                    </h1>
+                    <p class="text-xs sm:text-sm text-mutedPlum mt-1.5 leading-relaxed max-w-xl mx-auto sm:mx-0">
+                        Deine Lieblingsbrands, tagesaktuelle Damen-Sales &amp; Rabattcodes an einem Ort.
+                    </p>
+
+                    <!-- Compact Sprung-Buttons -->
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3.5">
+                        <a href="#brands" class="px-4 py-1.5 rounded-full bg-espresso hover:bg-black text-white text-xs font-medium transition-colors shadow-2xs">
+                            5 Brands
+                        </a>
+                        <a href="#deal-radar" class="px-4 py-1.5 rounded-full bg-white hover:bg-roseBlush text-espresso border border-roseBorder text-xs font-medium transition-colors">
+                            Deal-Radar
+                        </a>
+                        <a href="#merkliste" class="px-4 py-1.5 rounded-full bg-roseBlush/90 hover:bg-roseAccent hover:text-white text-espresso border border-roseBorder text-xs font-medium transition-colors">
+                            Merkliste
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Full-Width Borderless Panorama SVG with Siamese Cat (Left) & Grey Tabby Cat (Right) -->
+        <div class="w-full max-w-6xl mx-auto px-0 sm:px-4 pt-1 pb-0 select-none">
+            <svg viewBox="0 0 1100 175" class="w-full h-24 sm:h-36 md:h-44 block overflow-visible" role="img" aria-label="Animierte Siamkatze links und graue tigergestreifte Katze rechts über die gesamte Bannerbreite">
+                <defs>
+                    <!-- Left Cat: Cream-Beige Siamese Coat (#D6C3B3 / #C4AC98) -->
+                    <linearGradient id="sealCatBody" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#E2D2C4"/>
+                        <stop offset="55%" stop-color="#D6C3B3"/>
+                        <stop offset="100%" stop-color="#C4AC98"/>
+                    </linearGradient>
+                    <radialGradient id="sealFaceMask" cx="50%" cy="52%" r="52%">
+                        <stop offset="0%" stop-color="#221916"/>
+                        <stop offset="72%" stop-color="#2E221E"/>
+                        <stop offset="100%" stop-color="#6B5647" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <!-- Right Cat: Silver-Grey Tabby Coat (#B5BCC4) -->
+                    <linearGradient id="tabbyGreyBody" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#C8CED5"/>
+                        <stop offset="55%" stop-color="#B5BCC4"/>
+                        <stop offset="100%" stop-color="#9CA4AE"/>
+                    </linearGradient>
+                    <clipPath id="tabbyBodyClip">
+                        <path d="M848 166 C846 128, 860 98, 885 98 C910 98, 924 128, 922 166 Z"/>
+                    </clipPath>
+                    <clipPath id="tabbyHeadClip">
+                        <ellipse cx="885" cy="78" rx="31" ry="26"/>
+                    </clipPath>
+                </defs>
+
+                <!-- Subtle Soft Floor Shadow Line -->
+                <ellipse cx="215" cy="167" rx="68" ry="6" fill="#D99B9F" opacity="0.22"/>
+                <ellipse cx="885" cy="167" rx="68" ry="6" fill="#D99B9F" opacity="0.22"/>
+
+                <!-- ==================== DECORATIVE TRAIL ACROSS FULL BANNER WIDTH ==================== -->
+                <!-- Delicate Rosé-Gold Sparkles & Tiny Paw Prints Connecting Both Cats -->
+                <g fill="#D99B9F" opacity="0.65">
+                    <!-- Paw Print 1 (Left-Center) -->
+                    <g transform="translate(365, 134) rotate(-12)">
+                        <ellipse cx="0" cy="4" rx="4.5" ry="3.5"/>
+                        <circle cx="-4.5" cy="-1" r="1.8"/>
+                        <circle cx="-1.5" cy="-3" r="1.8"/>
+                        <circle cx="1.8" cy="-3" r="1.8"/>
+                        <circle cx="4.8" cy="-1" r="1.8"/>
+                    </g>
+                    <!-- Paw Print 2 (Center-Left) -->
+                    <g transform="translate(465, 118) rotate(8)">
+                        <ellipse cx="0" cy="4" rx="4.5" ry="3.5"/>
+                        <circle cx="-4.5" cy="-1" r="1.8"/>
+                        <circle cx="-1.5" cy="-3" r="1.8"/>
+                        <circle cx="1.8" cy="-3" r="1.8"/>
+                        <circle cx="4.8" cy="-1" r="1.8"/>
+                    </g>
+                    <!-- Center Sparkle Heart -->
+                    <path class="sparkle-twinkle" d="M556 105 C556 101.2, 551 99.5, 549.5 103.2 C548 99.5, 543 101.2, 543 105 C543 109.5, 549.5 114, 549.5 114 C549.5 114, 556 109.5, 556 105 Z" fill="#D99B9F"/>
+                    <!-- Paw Print 3 (Center-Right) -->
+                    <g transform="translate(635, 120) rotate(-10)">
+                        <ellipse cx="0" cy="4" rx="4.5" ry="3.5"/>
+                        <circle cx="-4.5" cy="-1" r="1.8"/>
+                        <circle cx="-1.5" cy="-3" r="1.8"/>
+                        <circle cx="1.8" cy="-3" r="1.8"/>
+                        <circle cx="4.8" cy="-1" r="1.8"/>
+                    </g>
+                    <!-- Paw Print 4 (Right-Center) -->
+                    <g transform="translate(735, 136) rotate(12)">
+                        <ellipse cx="0" cy="4" rx="4.5" ry="3.5"/>
+                        <circle cx="-4.5" cy="-1" r="1.8"/>
+                        <circle cx="-1.5" cy="-3" r="1.8"/>
+                        <circle cx="1.8" cy="-3" r="1.8"/>
+                        <circle cx="4.8" cy="-1" r="1.8"/>
+                    </g>
+                </g>
+
+                <!-- Floating Rosé-Gold Stars Across the Banner -->
+                <path class="sparkle-twinkle" d="M315 62 L317.5 55 L320 62 L327 64.5 L320 67 L317.5 74 L315 67 L308 64.5 Z" fill="#D9A86C" opacity="0.8"/>
+                <path class="sparkle-twinkle" style="animation-delay: 0.9s;" d="M510 56 L512 51 L514 56 L519 58 L514 60 L512 65 L510 60 L505 58 Z" fill="#D99B9F" opacity="0.85"/>
+                <path class="sparkle-twinkle" style="animation-delay: 1.7s;" d="M590 66 L592 61 L594 66 L599 68 L594 70 L592 75 L590 70 L585 68 Z" fill="#D9A86C" opacity="0.8"/>
+                <path class="sparkle-twinkle" style="animation-delay: 2.2s;" d="M785 60 L787.5 53 L790 60 L797 62.5 L790 65 L787.5 72 L785 65 L778 62.5 Z" fill="#D99B9F" opacity="0.8"/>
+
+                <!-- ==================== LEFT CAT: CREAM-BROWN SIAMESE CAT (x ≈ 215) ==================== -->
+                <g>
+                    <!-- Gently Swaying Tail with Dark Seal Tip -->
+                    <g class="cat-tail-left">
+                        <path d="M185 148 C154 143, 143 116, 157 96 C162 89, 171 93, 166 102 C158 116, 167 132, 187 138 Z" fill="#C4AC98"/>
+                        <path d="M157 96 C162 89, 171 93, 166 102 C162 108, 158 114, 159 120 C149 113, 151 103, 157 96 Z" fill="#221916"/>
+                    </g>
+
+                    <!-- Sitting Cream-Beige Body (#D6C3B3) -->
+                    <path d="M178 166 C176 128, 190 98, 215 98 C240 98, 254 128, 252 166 Z" fill="url(#sealCatBody)"/>
+                    <!-- Soft Cream Chest Fur -->
+                    <path d="M198 101 Q215 125 232 101 Q224 136 215 139 Q206 136 198 101 Z" fill="#EFE4D6" opacity="0.88"/>
+
+                    <!-- Dark Brown-Black Front Legs & Paws (#221916) -->
+                    <path d="M196 138 L195 163 L210 163 L209 138 Z" fill="#352823"/>
+                    <path d="M221 138 L220 163 L235 163 L234 138 Z" fill="#352823"/>
+                    <ellipse cx="202.5" cy="164" rx="9.5" ry="5.5" fill="#221916"/>
+                    <ellipse cx="227.5" cy="164" rx="9.5" ry="5.5" fill="#221916"/>
+
+                    <!-- Dark Pointed Ears (#221916) -->
+                    <path d="M187 67 L179 31 L207 52 Z" fill="#221916"/>
+                    <path d="M189 62 L183 38 L202 53 Z" fill="#46342D" opacity="0.6"/>
+                    <path d="M243 67 L251 31 L223 52 Z" fill="#221916"/>
+                    <path d="M241 62 L247 38 L228 53 Z" fill="#46342D" opacity="0.6"/>
+
+                    <!-- Head + Dark Seal Face Mask (#221916) -->
+                    <ellipse cx="215" cy="78" rx="31" ry="26" fill="#D6C3B3"/>
+                    <ellipse cx="215" cy="80" rx="25.5" ry="21.5" fill="url(#sealFaceMask)"/>
+
+                    <!-- Bright Ice-Blue Blinking Eyes (#70C8F8) -->
+                    <g class="cat-eyes-left">
+                        <ellipse cx="203" cy="78" rx="5.8" ry="4.8" fill="#70C8F8"/>
+                        <ellipse cx="227" cy="78" rx="5.8" ry="4.8" fill="#70C8F8"/>
+                        <ellipse cx="203" cy="78" rx="2.5" ry="3.9" fill="#131922"/>
+                        <ellipse cx="227" cy="78" rx="2.5" ry="3.9" fill="#131922"/>
+                        <circle cx="201.3" cy="76.3" r="1.5" fill="#FFFFFF"/>
+                        <circle cx="225.3" cy="76.3" r="1.5" fill="#FFFFFF"/>
+                    </g>
+
+                    <!-- Nose & Cute Mouth -->
+                    <path d="M212 87 L218 87 L215 90.8 Z" fill="#3B2924"/>
+                    <path d="M210.5 93.2 Q215 96.5 215 90.8 Q215 96.5 219.5 93.2" fill="none" stroke="#9B8576" stroke-width="1.3" stroke-linecap="round"/>
+
+                    <!-- White Whiskers -->
+                    <path d="M194 86.5 L174 83 M194 90.5 L174 92 M236 86.5 L256 83 M236 90.5 L256 92" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.95"/>
+                </g>
+
+                <!-- ==================== RIGHT CAT: GREY TIGER-STRIPED TABBY CAT (x ≈ 885) ==================== -->
+                <g>
+                    <!-- Ringed Grey Tabby Tail (#B5BCC4 with #5E6570 Tiger Rings) -->
+                    <g class="cat-tail-right">
+                        <path d="M915 148 C946 143, 957 116, 943 96 C938 89, 929 93, 934 102 C942 116, 933 132, 913 138 Z" fill="#B5BCC4"/>
+                        <!-- Tiger Stripes along the Tail -->
+                        <path d="M936 93 C941 96, 944 101, 943 105 L933 103 C934 99, 934 96, 936 93 Z" fill="#5E6570"/>
+                        <path d="M947 111 L936 113 L935 118 L946 117 Z" fill="#5E6570"/>
+                        <path d="M943 126 L932 124 L930 129 L940 132 Z" fill="#5E6570"/>
+                        <path d="M933 137 L924 132 L921 137 L929 142 Z" fill="#5E6570"/>
+                    </g>
+
+                    <!-- Sitting Silver-Grey Tabby Body (#B5BCC4) -->
+                    <path d="M848 166 C846 128, 860 98, 885 98 C910 98, 924 128, 922 166 Z" fill="url(#tabbyGreyBody)"/>
+
+                    <!-- Distinct Charcoal-Grey Tiger Stripes on Flanks & Back (#5E6570) -->
+                    <g clip-path="url(#tabbyBodyClip)" fill="#5E6570" opacity="0.88">
+                        <!-- Left Flank Tiger Stripes -->
+                        <path d="M845 114 Q862 117 868 123 Q858 125 844 121 Z"/>
+                        <path d="M843 129 Q864 132 871 139 Q860 141 843 136 Z"/>
+                        <path d="M844 145 Q863 148 869 154 Q858 156 844 152 Z"/>
+                        <!-- Right Flank Tiger Stripes -->
+                        <path d="M925 114 Q908 117 902 123 Q912 125 926 121 Z"/>
+                        <path d="M927 129 Q906 132 899 139 Q910 141 927 136 Z"/>
+                        <path d="M926 145 Q907 148 901 154 Q912 156 926 152 Z"/>
+                    </g>
+
+                    <!-- Soft Light Silver Chest Bib -->
+                    <path d="M869 101 Q885 124 901 101 Q893 134 885 137 Q877 134 869 101 Z" fill="#E3E6EA" opacity="0.9"/>
+
+                    <!-- Striped Front Legs & Paws -->
+                    <path d="M866 138 L865 163 L880 163 L879 138 Z" fill="#AEB5BE"/>
+                    <path d="M866 144 L879 144 L879 147.5 L866 147.5 Z" fill="#5E6570"/>
+                    <path d="M865.5 153 L879.5 153 L879.5 156.5 L865.5 156.5 Z" fill="#5E6570"/>
+
+                    <path d="M891 138 L890 163 L905 163 L904 138 Z" fill="#AEB5BE"/>
+                    <path d="M891 144 L904 144 L904 147.5 L891 147.5 Z" fill="#5E6570"/>
+                    <path d="M890.5 153 L904.5 153 L904.5 156.5 L890.5 156.5 Z" fill="#5E6570"/>
+
+                    <ellipse cx="872.5" cy="164" rx="9.5" ry="5.5" fill="#D5D9DF"/>
+                    <ellipse cx="897.5" cy="164" rx="9.5" ry="5.5" fill="#D5D9DF"/>
+
+                    <!-- Striped Pointed Ears -->
+                    <path d="M857 67 L849 31 L877 52 Z" fill="#8C939E"/>
+                    <path d="M859 62 L853 38 L872 53 Z" fill="#E8B7BE" opacity="0.75"/>
+                    <path d="M913 67 L921 31 L893 52 Z" fill="#8C939E"/>
+                    <path d="M911 62 L917 38 L898 53 Z" fill="#E8B7BE" opacity="0.75"/>
+
+                    <!-- Round Silver-Grey Head (#B5BCC4) -->
+                    <ellipse cx="885" cy="78" rx="31" ry="26" fill="#B5BCC4"/>
+
+                    <!-- Tabby Forehead "M" & Cheek Tiger Stripes (#5E6570) -->
+                    <g clip-path="url(#tabbyHeadClip)">
+                        <!-- Classic Tabby "M" on Forehead -->
+                        <path d="M873 65 L877 56 L885 63 L893 56 L897 65" fill="none" stroke="#5E6570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M885 53 L885 60" stroke="#5E6570" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Cheek Tiger Stripes -->
+                        <path d="M852 76 L865 78 L853 82 Z" fill="#5E6570"/>
+                        <path d="M853 85 L866 85 L855 90 Z" fill="#5E6570"/>
+                        <path d="M918 76 L905 78 L917 82 Z" fill="#5E6570"/>
+                        <path d="M917 85 L904 85 L915 90 Z" fill="#5E6570"/>
+                        <!-- Soft Light Muzzle Patch -->
+                        <ellipse cx="885" cy="91" rx="14" ry="10" fill="#E6E9ED" opacity="0.85"/>
+                    </g>
+
+                    <!-- Bright Light-Blue Blinking Eyes (#70C8F8) -->
+                    <g class="cat-eyes-right">
+                        <ellipse cx="873" cy="78" rx="5.8" ry="4.8" fill="#70C8F8"/>
+                        <ellipse cx="897" cy="78" rx="5.8" ry="4.8" fill="#70C8F8"/>
+                        <ellipse cx="873" cy="78" rx="2.5" ry="3.9" fill="#131922"/>
+                        <ellipse cx="897" cy="78" rx="2.5" ry="3.9" fill="#131922"/>
+                        <circle cx="871.3" cy="76.3" r="1.5" fill="#FFFFFF"/>
+                        <circle cx="895.3" cy="76.3" r="1.5" fill="#FFFFFF"/>
+                    </g>
+
+                    <!-- Cute Soft-Pink Tabby Nose & Mouth -->
+                    <path d="M882 87 L888 87 L885 90.8 Z" fill="#D98B95"/>
+                    <path d="M880.5 93.2 Q885 96.5 885 90.8 Q885 96.5 889.5 93.2" fill="none" stroke="#5E6570" stroke-width="1.3" stroke-linecap="round"/>
+
+                    <!-- White Whiskers -->
+                    <path d="M864 86.5 L844 83 M864 90.5 L844 92 M906 86.5 L926 83 M906 90.5 L926 92" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.96"/>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="max-w-5xl mx-auto px-3.5 sm:px-6 py-7 sm:py-11 space-y-11 sm:space-y-14">
+
+        <!-- ==================== SECTION 1: DEINE LIEBLINGSBRANDS ==================== -->
+        <section id="brands" class="scroll-mt-24">
+            <div class="flex items-baseline justify-between gap-2 mb-3.5 sm:mb-5">
+                <div>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-roseDeep">100 % Damen-Sortiment</p>
+                    <h2 class="text-lg sm:text-2xl font-semibold tracking-tight text-espresso">Deine Lieblingsbrands</h2>
+                </div>
+                <span class="text-[11px] text-mutedPlum hidden sm:inline">Direkt zu Shop Damen, Neuheiten &amp; Sale</span>
+            </div>
+
+            <div id="brands-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4">
+                <!-- Rendered immediately via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: EMILYS DEAL-RADAR ==================== -->
+        <section id="deal-radar" class="scroll-mt-24">
+            <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                <div>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-roseDeep">Angebote &amp; Rabattcodes</p>
+                    <h2 class="text-lg sm:text-2xl font-semibold tracking-tight text-espresso">Emilys Deal-Radar</h2>
+                </div>
+
+                <button
+                    onclick="openDealModal()"
+                    class="px-3.5 py-1.5 rounded-full bg-espresso hover:bg-black text-white text-xs font-medium transition-colors shadow-2xs shrink-0"
+                >
+                    + Deal hinzufügen
+                </button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3.5 sm:mb-5">
+                <button onclick="setDealFilter('all')" data-filter="all" class="deal-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-roseAccent text-white shadow-2xs transition-all">
+                    Alle
+                </button>
+                <button onclick="setDealFilter('Bershka')" data-filter="Bershka" class="deal-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-roseBlush text-espresso border border-roseBorder transition-all">
+                    Bershka
+                </button>
+                <button onclick="setDealFilter('Stradivarius')" data-filter="Stradivarius" class="deal-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-roseBlush text-espresso border border-roseBorder transition-all">
+                    Stradivarius
+                </button>
+                <button onclick="setDealFilter('Pull & Bear')" data-filter="Pull & Bear" class="deal-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-roseBlush text-espresso border border-roseBorder transition-all">
+                    Pull &amp; Bear
+                </button>
+                <button onclick="setDealFilter('ASOS')" data-filter="ASOS" class="deal-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-roseBlush text-espresso border border-roseBorder transition-all">
+                    ASOS
+                </button>
+                <button onclick="setDealFilter('ICRUSH')" data-filter="ICRUSH" class="deal-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-roseBlush text-espresso border border-roseBorder transition-all">
+                    ICRUSH
+                </button>
+            </div>
+
+            <!-- Deals Grid -->
+            <div id="deals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                <!-- Rendered immediately via JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="deals-empty" class="hidden text-center py-8 rounded-2xl glass-card border border-roseBorder">
+                <p class="text-xs text-mutedPlum">Für diese Brand sind gerade keine Deals eingetragen.</p>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: EMILYS MERKLISTE ==================== -->
+        <section id="merkliste" class="scroll-mt-24">
+            <div class="mb-3.5 sm:mb-5">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-roseDeep">Wunschliste</p>
+                <h2 class="text-lg sm:text-2xl font-semibold tracking-tight text-espresso">Emilys Merkliste</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-start">
+                <!-- Compact Add-Item Form -->
+                <form id="wishlist-form" onsubmit="addWishlistItem(event)" class="lg:col-span-5 p-4 sm:p-5 rounded-2xl glass-card border border-roseBorder shadow-rose-soft space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
+                        <div class="sm:col-span-2 lg:col-span-1">
+                            <input
+                                id="wish-title"
+                                type="text"
+                                required
+                                placeholder="Teil merken (z. B. Satin-Kleid Rosé) *"
+                                class="w-full px-3.5 py-2 text-xs sm:text-sm bg-champagneBg rounded-xl border border-roseBorder focus:ring-2 focus:ring-roseAccent/50 outline-none"
+                            >
+                        </div>
+                        <div>
+                            <select
+                                id="wish-brand"
+                                aria-label="Brand auswählen"
+                                class="w-full px-3 py-2 text-xs sm:text-sm bg-champagneBg rounded-xl border border-roseBorder focus:ring-2 focus:ring-roseAccent/50 outline-none text-espresso"
+                            >
+                                <option value="Bershka">Bershka</option>
+                                <option value="Stradivarius">Stradivarius</option>
+                                <option value="Pull & Bear">Pull &amp; Bear</option>
+                                <option value="ASOS">ASOS</option>
+                                <option value="ICRUSH">ICRUSH</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input
+                            id="wish-url"
+                            type="url"
+                            placeholder="Link zum Teil (optional)"
+                            class="flex-1 min-w-0 px-3.5 py-2 text-xs sm:text-sm bg-champagneBg rounded-xl border border-roseBorder focus:ring-2 focus:ring-roseAccent/50 outline-none"
+                        >
+                        <button type="submit" class="shrink-0 px-4 py-2 rounded-xl bg-espresso hover:bg-black text-white text-xs font-medium transition-colors">
+                            + Merken
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Saved Items List -->
+                <div class="lg:col-span-7 space-y-2" id="wishlist-container">
+                    <!-- Rendered immediately via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MINIMALIST FOOTER ==================== -->
+    <footer class="border-t border-roseBorder/80 bg-roseBlush/35 mt-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-mutedPlum">
+            <span class="font-medium text-espresso">EMILY'S EDIT — Made with ♥ for Emily</span>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://www.bershka.com/de/damen-c1010193132.html" target="_blank" rel="noopener noreferrer" class="hover:text-roseDeep transition-colors">Bershka</a>
+                <a href="https://www.stradivarius.com/de/damen-n1905" target="_blank" rel="noopener noreferrer" class="hover:text-roseDeep transition-colors">Stradivarius</a>
+                <a href="https://www.pullandbear.com/de/damen-n6415" target="_blank" rel="noopener noreferrer" class="hover:text-roseDeep transition-colors">Pull &amp; Bear</a>
+                <a href="https://www.asos.com/de/damen/" target="_blank" rel="noopener noreferrer" class="hover:text-roseDeep transition-colors">ASOS</a>
+                <a href="https://icrush.de/collections/all" target="_blank" rel="noopener noreferrer" class="hover:text-roseDeep transition-colors">ICRUSH</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ADD DEAL MODAL ==================== -->
+    <div id="deal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/30 backdrop-blur-sm">
+        <div class="bg-champagneBg rounded-3xl shadow-2xl max-w-md w-full p-5 sm:p-6 border border-roseBorder">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-semibold text-espresso">Neuen Deal hinzufügen</h3>
+                <button onclick="closeDealModal()" aria-label="Schließen" class="p-1.5 rounded-full hover:bg-roseBlush text-mutedPlum hover:text-espresso transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="deal-form" onsubmit="addCustomDeal(event)" class="space-y-3">
+                <div>
+                    <label for="deal-brand-input" class="block text-[11px] font-medium text-mutedPlum mb-1">Brand</label>
+                    <select id="deal-brand-input" class="w-full px-3.5 py-2 text-sm bg-white rounded-xl border border-roseBorder outline-none">
+                        <option value="Bershka">Bershka</option>
+                        <option value="Stradivarius">Stradivarius</option>
+                        <option value="Pull & Bear">Pull &amp; Bear</option>
+                        <option value="ASOS">ASOS</option>
+                        <option value="ICRUSH">ICRUSH</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="deal-title-input" class="block text-[11px] font-medium text-mutedPlum mb-1">Angebot / Titel *</label>
+                    <input id="deal-title-input" type="text" required placeholder="z. B. 20 % auf alle Kleider & Tops" class="w-full px-3.5 py-2 text-sm bg-white rounded-xl border border-roseBorder outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="deal-code-input" class="block text-[11px] font-medium text-mutedPlum mb-1">Rabattcode (optional)</label>
+                        <input id="deal-code-input" type="text" placeholder="z. B. EMILY20" class="w-full px-3.5 py-2 text-sm bg-white rounded-xl border border-roseBorder uppercase font-mono outline-none">
+                    </div>
+                    <div>
+                        <label for="deal-url-input" class="block text-[11px] font-medium text-mutedPlum mb-1">Deal-Link (optional)</label>
+                        <input id="deal-url-input" type="url" placeholder="https://..." class="w-full px-3.5 py-2 text-sm bg-white rounded-xl border border-roseBorder outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeDealModal()" class="px-4 py-2 rounded-full text-xs font-medium text-mutedPlum hover:bg-roseBlush/60 transition-colors">
+                        Abbrechen
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-roseAccent hover:bg-roseDeep text-white text-xs font-medium transition-colors">
+                        Deal speichern
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== APPLE-STYLE TOAST ==================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-250">
+        <div class="px-4 py-2.5 rounded-full bg-espresso text-white text-xs font-medium shadow-xl flex items-center gap-2 border border-roseAccent/35">
+            <span class="w-2 h-2 rounded-full bg-roseAccent"></span>
+            <span id="toast-message">Kopiert ✓</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        /* -----------------------------------------------------------
+           1. BRANDS DATA (5 Brands, 100% Damen-Links)
+           ----------------------------------------------------------- */
+        const BRANDS = [
+            {
+                id: 'bershka',
+                name: 'BERSHKA',
+                logoClass: 'font-sans font-bold tracking-[0.16em] text-lg sm:text-xl',
+                tag: 'Trend Fashion',
+                subtitle: 'Streetstyle-Pieces & aktuelle Damen-Trends',
+                span: 'lg:col-span-3',
+                visualSvg: `
+                    <svg viewBox="0 0 64 64" class="w-full h-full block" aria-hidden="true">
+                        <rect width="64" height="64" rx="16" fill="#F5E6E8"/>
+                        <circle cx="44" cy="20" r="12" fill="#E8B8BD" opacity="0.55"/>
+                        <path d="M16 48 L21 26 L28 23 L32 28 L36 23 L43 26 L48 48 Z" fill="#1F1A1B"/>
+                        <path d="M28 23 L32 34 L36 23" fill="none" stroke="#F5E6E8" stroke-width="1.6"/>
+                        <rect x="20" y="13" width="10" height="5" rx="2.5" fill="#D99B9F"/>
+                        <rect x="34" y="13" width="10" height="5" rx="2.5" fill="#D99B9F"/>
+                        <line x1="30" y1="15" x2="34" y2="15" stroke="#1F1A1B" stroke-width="1.5"/>
+                    </svg>
+                `,
+                links: {
+                    shop: 'https://www.bershka.com/de/damen-c1010193132.html',
+                    newIn: 'https://www.bershka.com/de/damen/neuheiten-c1010193212.html',
+                    sale: 'https://www.bershka.com/de/damen/sale-c1010194033.html'
+                }
+            },
+            {
+                id: 'stradivarius',
+                name: 'Stradivarius',
+                logoClass: 'font-serif italic font-semibold tracking-tight text-2xl sm:text-2xl',
+                tag: 'Chic & Feminine',
+                subtitle: 'Weiche Silhouetten, Knitwear & Boutique-Looks',
+                span: 'lg:col-span-3',
+                visualSvg: `
+                    <svg viewBox="0 0 64 64" class="w-full h-full block" aria-hidden="true">
+                        <rect width="64" height="64" rx="16" fill="#F8ECE8"/>
+                        <circle cx="22" cy="22" r="14" fill="#F2D5D8" opacity="0.7"/>
+                        <path d="M26 16 L38 16 L36 27 L45 50 L19 50 L28 27 Z" fill="#D99B9F"/>
+                        <path d="M27 12 L27 16 M37 12 L37 16" stroke="#B56B74" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M26 27 Q32 30 38 27" fill="none" stroke="#FFF9F7" stroke-width="1.5"/>
+                    </svg>
+                `,
+                links: {
+                    shop: 'https://www.stradivarius.com/de/damen-n1905',
+                    newIn: 'https://www.stradivarius.com/de/damen/neuheiten-n1906',
+                    sale: 'https://www.stradivarius.com/de/damen/sale-n1907'
+                }
+            },
+            {
+                id: 'pullbear',
+                name: 'PULL&BEAR',
+                logoClass: 'font-sans font-semibold tracking-[0.12em] text-base sm:text-lg',
+                tag: 'Casual & Denim',
+                subtitle: 'Entspannte Damen-Essentials & Cozy-Hoodies',
+                span: 'lg:col-span-2',
+                visualSvg: `
+                    <svg viewBox="0 0 64 64" class="w-full h-full block" aria-hidden="true">
+                        <rect width="64" height="64" rx="16" fill="#F4ECE8"/>
+                        <path d="M16 48 L19 25 Q32 18 45 25 L48 48 L40 48 L39 33 L39 48 L25 48 L25 33 L24 48 Z" fill="#C99A9E"/>
+                        <circle cx="32" cy="21" r="5" fill="#EAD6D8"/>
+                    </svg>
+                `,
+                links: {
+                    shop: 'https://www.pullandbear.com/de/damen-n6415',
+                    newIn: 'https://www.pullandbear.com/de/damen/neuheiten-n6416',
+                    sale: 'https://www.pullandbear.com/de/damen/sale-n6417'
+                }
+            },
+            {
+                id: 'asos',
+                name: 'asos',
+                logoClass: 'font-sans font-bold tracking-tighter text-2xl sm:text-2xl',
+                tag: 'Multi-Brand',
+                subtitle: 'Kleider, Schuhe, Top-Labels & Beauty für Damen',
+                span: 'lg:col-span-2',
+                visualSvg: `
+                    <svg viewBox="0 0 64 64" class="w-full h-full block" aria-hidden="true">
+                        <rect width="64" height="64" rx="16" fill="#F5E6E8"/>
+                        <path d="M23 26 C23 17, 41 17, 41 26" fill="none" stroke="#B56B74" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="18" y="25" width="28" height="21" rx="6" fill="#1F1A1B"/>
+                        <circle cx="32" cy="34" r="2.2" fill="#E7C286"/>
+                    </svg>
+                `,
+                links: {
+                    shop: 'https://www.asos.com/de/damen/',
+                    newIn: 'https://www.asos.com/de/damen/neuheiten/cat/?cid=27108',
+                    sale: 'https://www.asos.com/de/damen/sale/cat/?cid=7046'
+                }
+            },
+            {
+                id: 'icrush',
+                name: 'ICRUSH',
+                logoClass: 'font-serif font-medium tracking-[0.18em] text-lg sm:text-xl',
+                tag: 'Schmuck',
+                subtitle: 'Wasserfester Schmuck in 18k Rosé, Gold & Silber',
+                span: 'lg:col-span-2',
+                visualSvg: `
+                    <svg viewBox="0 0 64 64" class="w-full h-full block" aria-hidden="true">
+                        <rect width="64" height="64" rx="16" fill="#F9EAEB"/>
+                        <circle cx="27" cy="33" r="10" fill="none" stroke="#D9A86C" stroke-width="3"/>
+                        <circle cx="38" cy="33" r="10" fill="none" stroke="#D99B9F" stroke-width="3"/>
+                        <path d="M45 14 L46.5 18 L50.5 19.5 L46.5 21 L45 25 L43.5 21 L39.5 19.5 L43.5 18 Z" fill="#D9A86C"/>
+                    </svg>
+                `,
+                links: {
+                    shop: 'https://icrush.de/collections/all',
+                    newIn: 'https://icrush.de/collections/neuheiten',
+                    sale: 'https://icrush.de/collections/sale'
+                }
+            }
+        ];
+
+        /* -----------------------------------------------------------
+           2. CURATED DEFAULT DEALS + SAFE ASYNC `deals.json` LOADER
+           ----------------------------------------------------------- */
+        const DEFAULT_DEALS = [
+            {
+                id: 'd1',
+                brand: 'Bershka',
+                title: 'Bis zu 40 % auf ausgewählte Damen-Jacken & Denim',
+                code: 'BERSHKA15',
+                url: 'https://www.bershka.com/de/damen/sale-c1010194033.html',
+                date: 'Heute'
+            },
+            {
+                id: 'd2',
+                brand: 'ASOS',
+                title: 'Damen-Sale: Bis zu 50 % auf Kleider, Sneaker & Taschen',
+                code: 'ASOSNEW',
+                url: 'https://www.asos.com/de/damen/sale/cat/?cid=7046',
+                date: 'Heute'
+            },
+            {
+                id: 'd3',
+                brand: 'ICRUSH',
+                title: 'Wasserfeste Bestseller-Ohrringe & Layering-Ketten im Sale',
+                code: 'WELCOME10',
+                url: 'https://icrush.de/collections/sale',
+                date: 'Aktuell'
+            },
+            {
+                id: 'd4',
+                brand: 'Stradivarius',
+                title: 'Neue Saison-Essentials in Soft-Rosé, Creme & Sand',
+                code: 'STRADI10',
+                url: 'https://www.stradivarius.com/de/damen/neuheiten-n1906',
+                date: 'Aktuell'
+            },
+            {
+                id: 'd5',
+                brand: 'Pull & Bear',
+                title: 'Special Prices auf Damen-Basics, Tops & Jeans',
+                code: 'PULL15',
+                url: 'https://www.pullandbear.com/de/damen/sale-n6417',
+                date: 'Aktuell'
+            }
+        ];
+
+        let liveBotDeals = [];
+        let customDeals = [];
+        let wishlist = [];
+        let activeDealFilter = 'all';
+
+        try {
+            customDeals = JSON.parse(localStorage.getItem('emilysEdit_customDeals_v2') || '[]');
+            if (!Array.isArray(customDeals)) customDeals = [];
+        } catch (e) {
+            customDeals = [];
+        }
+
+        try {
+            wishlist = JSON.parse(localStorage.getItem('emilysEdit_wishlist_v2') || '[]');
+            if (!Array.isArray(wishlist)) wishlist = [];
+        } catch (e) {
+            wishlist = [];
+        }
+
+        /* -----------------------------------------------------------
+           3. RENDER BRAND CARDS
+           ----------------------------------------------------------- */
+        function renderBrands() {
+            const grid = document.getElementById('brands-grid');
+            if (!grid) return;
+
+            grid.innerHTML = BRANDS.map(brand => `
+                <article class="card-lift ${brand.span} glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-roseBorder shadow-rose-soft hover:shadow-rose-hover flex flex-col justify-between group">
+                    <div class="flex items-start justify-between gap-2.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden border border-roseBorder/80 shrink-0 group-hover:scale-105 transition-transform">
+                                ${brand.visualSvg}
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="${brand.logoClass} text-espresso leading-none truncate">${brand.name}</h3>
+                                <p class="text-[11px] sm:text-xs text-mutedPlum mt-1.5 line-clamp-1">${brand.subtitle}</p>
+                            </div>
+                        </div>
+                        <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-roseBlush/80 border border-roseBorder text-[10px] font-medium text-roseDeep">
+                            ${brand.tag}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1.5 pt-3.5 mt-3 border-t border-roseBorder/60">
+                        <a href="${brand.links.shop}" target="_blank" rel="noopener noreferrer"
+                           class="py-1.5 px-2 rounded-full bg-espresso hover:bg-black text-white text-[11px] font-medium text-center transition-colors">
+                            Shop Damen
+                        </a>
+                        <a href="${brand.links.newIn}" target="_blank" rel="noopener noreferrer"
+                           class="py-1.5 px-2 rounded-full bg-white hover:bg-roseBlush text-espresso border border-roseBorder text-[11px] font-medium text-center transition-colors">
+                            Neuheiten
+                        </a>
+                        <a href="${brand.links.sale}" target="_blank" rel="noopener noreferrer"
+                           class="py-1.5 px-2 rounded-full bg-roseBlush hover:bg-roseAccent hover:text-white text-espresso text-[11px] font-medium text-center transition-colors">
+                            Sale ↗
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* -----------------------------------------------------------
+           4. RENDER DEALS & FILTERING
+           ----------------------------------------------------------- */
+        function setDealFilter(brand) {
+            activeDealFilter = brand;
+            document.querySelectorAll('.deal-pill').forEach(btn => {
+                const isActive = btn.dataset.filter === brand;
+                btn.className = isActive
+                    ? 'deal-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-roseAccent text-white shadow-2xs transition-all'
+                    : 'deal-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-roseBlush text-espresso border border-roseBorder transition-all';
+            });
+            renderDeals();
+        }
+
+        function renderDeals() {
+            const grid = document.getElementById('deals-grid');
+            const empty = document.getElementById('deals-empty');
+            if (!grid || !empty) return;
+
+            const allDeals = [...customDeals, ...liveBotDeals, ...DEFAULT_DEALS];
+            const filtered = activeDealFilter === 'all'
+                ? allDeals
+                : allDeals.filter(d => (d.brand || '').toLowerCase() === activeDealFilter.toLowerCase());
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(deal => `
+                <article class="card-lift glass-card rounded-2xl p-4 sm:p-5 border border-roseBorder shadow-rose-soft hover:shadow-rose-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-roseBlush text-roseDeep text-[10px] font-semibold uppercase tracking-wider">
+                                ${escapeHtml(deal.brand)}
+                            </span>
+                            <span class="text-[11px] text-mutedPlum">${escapeHtml(deal.date || 'Aktuell')}</span>
+                        </div>
+
+                        <h3 class="text-xs sm:text-sm font-semibold text-espresso leading-snug mb-3">
+                            ${escapeHtml(deal.title)}
+                        </h3>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-roseBorder/60 flex items-center justify-between gap-2">
+                        ${deal.code ? `
+                            <button
+                                onclick="copyCode('${escapeHtml(deal.code)}', this)"
+                                title="Code kopieren"
+                                class="px-2.5 py-1 rounded-lg bg-champagneCard hover:bg-roseBlush border border-dashed border-roseAccent text-espresso font-mono text-[11px] font-semibold flex items-center gap-1.5 transition-colors"
+                            >
+                                <span class="code-label">${escapeHtml(deal.code)}</span>
+                                <svg class="w-3 h-3 text-roseDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                            </button>
+                        ` : `<span class="text-[11px] text-mutedPlum">Kein Code nötig</span>`}
+
+                        <a href="${escapeHtml(deal.url || '#brands')}" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-1.5 rounded-full bg-espresso hover:bg-black text-white text-[11px] font-medium transition-colors shrink-0">
+                            Zum Deal ↗
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function addCustomDeal(event) {
+            event.preventDefault();
+            const brand = document.getElementById('deal-brand-input').value;
+            const title = document.getElementById('deal-title-input').value.trim();
+            const code = document.getElementById('deal-code-input').value.trim().toUpperCase();
+            let url = document.getElementById('deal-url-input').value.trim();
+
+            if (!title) return;
+            if (!url) {
+                const foundBrand = BRANDS.find(b => b.name.toLowerCase().includes(brand.toLowerCase().replace(' & ', '')));
+                url = foundBrand ? foundBrand.links.sale : '#brands';
+            }
+
+            customDeals.unshift({
+                id: 'cd-' + Date.now(),
+                brand,
+                title,
+                code,
+                url,
+                date: 'Neu'
+            });
+
+            try {
+                localStorage.setItem('emilysEdit_customDeals_v2', JSON.stringify(customDeals));
+            } catch (e) {}
+
+            document.getElementById('deal-form').reset();
+            closeDealModal();
+            renderDeals();
+            showToast('Deal im Radar gespeichert ✓');
+        }
+
+        /* -----------------------------------------------------------
+           5. SAFE ASYNC FETCH FOR `./deals.json`
+           ----------------------------------------------------------- */
+        async function loadDealsFromJson() {
+            const dot = document.getElementById('bot-status-dot');
+            const text = document.getElementById('bot-status-text');
+
+            try {
+                const response = await fetch('./deals.json?t=' + Date.now());
+                if (!response.ok) return;
+
+                const data = await response.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    liveBotDeals = data
+                        .filter(item => item && item.title)
+                        .map((item, idx) => ({
+                            id: 'bot-' + idx,
+                            brand: item.brand || 'Deal',
+                            title: item.title,
+                            code: item.code || '',
+                            url: item.url || '#brands',
+                            date: item.date || 'Live'
+                        }));
+
+                    if (liveBotDeals.length > 0) {
+                        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+                        if (text) text.textContent = 'Bot aktiv (Live)';
+                        renderDeals();
+                    }
+                }
+            } catch (err) {
+                if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-roseAccent';
+                if (text) text.textContent = 'deals.json bereit';
+            }
+        }
+
+        /* -----------------------------------------------------------
+           6. WISHLIST (EMILYS MERKLISTE)
+           ----------------------------------------------------------- */
+        function addWishlistItem(event) {
+            event.preventDefault();
+            const titleEl = document.getElementById('wish-title');
+            const brandEl = document.getElementById('wish-brand');
+            const urlEl = document.getElementById('wish-url');
+
+            const title = titleEl.value.trim();
+            if (!title) return;
+
+            wishlist.unshift({
+                id: 'w-' + Date.now(),
+                title,
+                brand: brandEl.value,
+                url: urlEl.value.trim(),
+                done: false
+            });
+
+            saveWishlist();
+            document.getElementById('wishlist-form').reset();
+            renderWishlist();
+            showToast('Auf Merkliste gespeichert ✓');
+        }
+
+        function toggleWishDone(id) {
+            wishlist = wishlist.map(item => item.id === id ? { ...item, done: !item.done } : item);
+            saveWishlist();
+            renderWishlist();
+        }
+
+        function deleteWishItem(id) {
+            wishlist = wishlist.filter(item => item.id !== id);
+            saveWishlist();
+            renderWishlist();
+            showToast('Eintrag entfernt');
+        }
+
+        function saveWishlist() {
+            try {
+                localStorage.setItem('emilysEdit_wishlist_v2', JSON.stringify(wishlist));
+            } catch (e) {}
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlist-container');
+            if (!container) return;
+
+            const count = wishlist.length;
+            const desktopBadge = document.getElementById('nav-wishlist-count');
+            const mobileBadge = document.getElementById('nav-wishlist-count-mobile');
+            if (desktopBadge) desktopBadge.textContent = count;
+            if (mobileBadge) mobileBadge.textContent = count;
+
+            if (count === 0) {
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl glass-card border border-dashed border-roseBorder text-center">
+                        <p class="text-xs font-medium text-espresso">Deine Merkliste ist noch leer</p>
+                        <p class="text-[11px] text-mutedPlum mt-0.5">Füge links dein nächstes Lieblingsteil hinzu.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = wishlist.map(item => `
+                <div class="px-3.5 py-2.5 rounded-2xl glass-card border border-roseBorder shadow-rose-soft flex items-center justify-between gap-3 transition-opacity ${item.done ? 'opacity-55' : ''}">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <button
+                            onclick="toggleWishDone('${item.id}')"
+                            aria-label="Abhaken"
+                            class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${item.done ? 'bg-roseAccent border-roseAccent text-white' : 'border-roseAccent hover:bg-roseBlush'}"
+                        >
+                            ${item.done ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                        </button>
+                        <div class="min-w-0 flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 rounded-full bg-roseBlush text-roseDeep text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                                ${escapeHtml(item.brand)}
+                            </span>
+                            <span class="text-xs sm:text-sm font-medium text-espresso truncate ${item.done ? 'line-through text-mutedPlum' : ''}">
+                                ${escapeHtml(item.title)}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${item.url ? `
+                            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                               class="px-2.5 py-1 rounded-full bg-champagneCard hover:bg-roseBlush text-espresso text-[11px] font-medium transition-colors">
+                                Link ↗
+                            </a>
+                        ` : ''}
+                        <button onclick="deleteWishItem('${item.id}')" aria-label="Löschen" class="p-1.5 rounded-full hover:bg-roseBlush text-mutedPlum hover:text-roseDeep transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* -----------------------------------------------------------
+           7. MODAL, CLIPBOARD & TOAST HELPERS
+           ----------------------------------------------------------- */
+        function openDealModal() {
+            const modal = document.getElementById('deal-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDealModal() {
+            const modal = document.getElementById('deal-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyCode(code, btnEl) {
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(temp);
+
+            if (btnEl) {
+                const label = btnEl.querySelector('.code-label');
+                if (label) {
+                    label.textContent = 'Kopiert ✓';
+                    setTimeout(() => { label.textContent = code; }, 1600);
+                }
+            }
+            showToast(`Rabattcode "${code}" kopiert ✓`);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2200);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = String(str || '');
+            return div.innerHTML;
+        }
+
+        // Render everything immediately, then check ./deals.json safely in background
+        renderBrands();
+        renderDeals();
+        renderWishlist();
+        loadDealsFromJson();
+    </script>
+</body>
+</html>
