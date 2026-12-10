@@ -1,0 +1,87 @@
+name: Emilys Deal-Bot
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Läuft automatisch alle 3 Stunden
+  workflow_dispatch:      # Erlaubt dir, den Bot jederzeit manuell zu starten
+
+permissions:
+  contents: write
+
+jobs:
+  update-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Deals sammeln und deals.json aktualisieren
+        run: |
+          python3 - << 'EOF'
+          import json, re, urllib.request, urllib.parse
+          import xml.etree.ElementTree as ET
+          from datetime import datetime
+
+          BRANDS = [
+              {"name": "Bershka", "query": "bershka", "fallback": "https://www.bershka.com/de/damen/sale-c1010194033.html"},
+              {"name": "Stradivarius", "query": "stradivarius", "fallback": "https://www.stradivarius.com/de/damen/sale-n1907"},
+              {"name": "Pull & Bear", "query": "pull+bear", "fallback": "https://www.pullandbear.com/de/damen/sale-n6417"},
+              {"name": "ASOS", "query": "asos", "fallback": "https://www.asos.com/de/damen/sale/cat/?cid=7046"},
+              {"name": "ICRUSH", "query": "icrush", "fallback": "https://icrush.de/collections/sale"},
+          ]
+
+          MEN_FILTER = re.compile(r"\b(herren|männer|menswear|men's|for men|mann|jungen)\b", re.I)
+          CODE_REGEX = re.compile(r"(?:code|gutschein|voucher)[:\s]+([A-Z0-9]{4,15})\b", re.I)
+          HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; EmilysEditBot/1.0)"}
+
+          deals = []
+          seen_urls = set()
+
+          for b in BRANDS:
+              rss_url = f"https://www.mydealz.de/rss/suche?q={b['query']}"
+              try:
+                  req = urllib.request.Request(rss_url, headers=HEADERS)
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      xml_data = resp.read()
+                  root = ET.fromstring(xml_data)
+                  items = root.findall(".//item")[:6]
+
+                  for item in items:
+                      title = (item.findtext("title") or "").strip()
+                      link = (item.findtext("link") or b["fallback"]).strip()
+                      desc = (item.findtext("description") or "")
+
+                      if not title or link in seen_urls:
+                          continue
+                      if MEN_FILTER.search(title):
+                          continue
+
+                      code_match = CODE_REGEX.search(title + " " + desc)
+                      code = code_match.group(1).upper() if code_match else ""
+
+                      deals.append({
+                          "brand": b["name"],
+                          "title": title,
+                          "code": code,
+                          "url": link,
+                          "date": datetime.now().strftime("%d.%m.%Y")
+                      })
+                      seen_urls.add(link)
+              except Exception as e:
+                  print(f"Fehler bei {b['name']}: {e}")
+
+          if deals:
+              with open("deals.json", "w", encoding="utf-8") as f:
+                  json.dump(deals[:25], f, ensure_ascii=False, indent=2)
+              print(f"{len(deals)} Deals gespeichert.")
+          else:
+              print("Keine neuen Deals gefunden, alte deals.json bleibt erhalten.")
+          EOF
+
+      - name: Änderungen speichern
+        run: |
+          git config user.name "Emilys Deal-Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add deals.json
+          git diff --staged --quiet || git commit -m "Neue Deals aktualisiert"
+          git push
